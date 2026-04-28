@@ -14,33 +14,19 @@ struct Species: Codable, Identifiable {
     let humidityMax: Int?
     let lifespan: String?
     let origin: String?
-    let diet: String?
+    let diet: [String]?
     let feedingFrequency: String?
     let enclosureSize: String?
-    let substrate: String?
-    let decor: String?
-    let lifecycle: String?
-    let diseases: String?
+    let substrate: [String]?
+    let decor: [String]?
+    let lifecycle: [String]?
+    let diseases: [String]?
 
-    var dietArray: [String] {
-        guard let diet, let data = diet.data(using: .utf8) else { return [] }
-        return (try? JSONDecoder().decode([String].self, from: data)) ?? []
-    }
-
-    var substrateArray: [String] {
-        guard let substrate, let data = substrate.data(using: .utf8) else { return [] }
-        return (try? JSONDecoder().decode([String].self, from: data)) ?? []
-    }
-
-    var decorArray: [String] {
-        guard let decor, let data = decor.data(using: .utf8) else { return [] }
-        return (try? JSONDecoder().decode([String].self, from: data)) ?? []
-    }
-
-    var lifecycleArray: [String] {
-        guard let lifecycle, let data = lifecycle.data(using: .utf8) else { return [] }
-        return (try? JSONDecoder().decode([String].self, from: data)) ?? []
-    }
+    var dietArray: [String] { diet ?? [] }
+    var substrateArray: [String] { substrate ?? [] }
+    var decorArray: [String] { decor ?? [] }
+    var lifecycleArray: [String] { lifecycle ?? [] }
+    var diseasesArray: [String] { diseases ?? [] }
 
     var categoryName: String {
         AppConfig.categoryNames[category] ?? category
