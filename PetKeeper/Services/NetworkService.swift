@@ -21,7 +21,7 @@ final class NetworkService {
     func request<T: Decodable>(
         _ path: String,
         method: HTTPMethod = .get,
-        body: Encodable? = nil
+        body: [String: Any]? = nil
     ) async throws -> T {
         var request = URLRequest(url: baseURL.appendingPathComponent(path))
         request.httpMethod = method.rawValue
@@ -32,7 +32,7 @@ final class NetworkService {
         }
 
         if let body {
-            request.httpBody = try JSONEncoder().encode(body)
+            request.httpBody = try? JSONSerialization.data(withJSONObject: body)
         }
 
         let data: Data
