@@ -73,15 +73,14 @@ struct SpeciesListView: View {
         return ScrollView {
             LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: 16) {
                 ForEach(items) { item in
-                    NavigationLink(value: item) {
+                    NavigationLink {
+                        SpeciesDetailView(speciesId: item.id)
+                    } label: {
                         speciesCard(item)
                     }
                 }
             }
             .padding()
-        }
-        .navigationDestination(for: Species.self) { species in
-            SpeciesDetailView(speciesId: species.id)
         }
     }
 

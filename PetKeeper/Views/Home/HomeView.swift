@@ -60,7 +60,9 @@ struct HomeView: View {
                 ScrollView(.horizontal, showsIndicators: false) {
                     HStack(spacing: 12) {
                         ForEach(Array(petViewModel.pets.prefix(5))) { pet in
-                            NavigationLink(value: pet) {
+                            NavigationLink {
+                                PetDetailView(petId: pet.id)
+                            } label: {
                                 VStack(spacing: 6) {
                                     AsyncImageView(urlString: pet.image)
                                         .frame(width: 60, height: 60)
@@ -75,9 +77,6 @@ struct HomeView: View {
                     }
                 }
             }
-        }
-        .navigationDestination(for: Pet.self) { pet in
-            PetDetailView(petId: pet.id)
         }
     }
 

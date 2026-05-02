@@ -46,7 +46,9 @@ struct PetListView: View {
     private var petList: some View {
         List {
             ForEach(viewModel.pets) { pet in
-                NavigationLink(value: pet) {
+                NavigationLink {
+                    PetDetailView(petId: pet.id)
+                } label: {
                     petRow(pet)
                 }
                 .swipeActions(edge: .trailing, allowsFullSwipe: true) {
@@ -59,9 +61,6 @@ struct PetListView: View {
             }
         }
         .listStyle(.plain)
-        .navigationDestination(for: Pet.self) { pet in
-            PetDetailView(petId: pet.id)
-        }
     }
 
     private func petRow(_ pet: Pet) -> some View {
