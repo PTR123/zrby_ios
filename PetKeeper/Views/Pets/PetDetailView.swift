@@ -105,7 +105,7 @@ struct PetDetailView: View {
                     .frame(maxWidth: .infinity)
             }
             .buttonStyle(.borderedProminent)
-            .tint(.forest)
+            .tint(Color.forest)
 
             Button { showEditPet = true } label: {
                 Label("编辑", systemImage: "pencil")
@@ -151,7 +151,7 @@ struct PetDetailView: View {
         HStack(spacing: 12) {
             Image(systemName: record.typeIcon)
                 .font(.title3)
-                .foregroundStyle(.forest)
+                .foregroundStyle(Color.forest)
                 .frame(width: 36, height: 36)
                 .background(Color.forestLight)
                 .clipShape(Circle())

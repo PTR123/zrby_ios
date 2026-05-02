@@ -27,7 +27,7 @@ struct ProfileView: View {
                                         .padding(.horizontal, 8)
                                         .padding(.vertical, 2)
                                         .background(Color.amber.opacity(0.2))
-                                        .foregroundStyle(.amber)
+                                        .foregroundStyle(Color.amber)
                                         .clipShape(Capsule())
                                 }
                             }

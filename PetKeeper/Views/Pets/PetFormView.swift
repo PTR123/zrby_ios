@@ -82,7 +82,7 @@ struct PetFormView: View {
                             }
                     }
                     Text("选择照片")
-                        .foregroundStyle(.forest)
+                        .foregroundStyle(Color.forest)
                 }
             }
         }

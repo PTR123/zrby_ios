@@ -74,7 +74,7 @@ struct RecordFormView: View {
                                     .clipShape(RoundedRectangle(cornerRadius: 8))
                             }
                             Text("添加照片")
-                                .foregroundStyle(.forest)
+                                .foregroundStyle(Color.forest)
                         }
                     }
                 }

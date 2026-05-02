@@ -67,7 +67,7 @@ struct LoginView: View {
                             if !email.isEmpty && !email.isValidEmail {
                                 Text("请输入有效的邮箱地址")
                                     .font(.caption2)
-                                    .foregroundStyle(.terracotta)
+                                    .foregroundStyle(Color.terracotta)
                             }
                         }
 
@@ -95,7 +95,7 @@ struct LoginView: View {
                             if !password.isEmpty && !password.isValidPassword {
                                 Text("密码至少需要6位")
                                     .font(.caption2)
-                                    .foregroundStyle(.terracotta)
+                                    .foregroundStyle(Color.terracotta)
                             }
                         }
                     }

@@ -12,7 +12,7 @@ struct RootView: View {
                     Text("自然不语")
                         .font(.title2)
                         .fontWeight(.semibold)
-                        .foregroundColor(.forest)
+                        .foregroundColor(Color.forest)
                 }
             } else if authViewModel.isAuthenticated {
                 MainTabView()
@@ -47,6 +47,6 @@ struct MainTabView: View {
                 ProfileView()
             }
         }
-        .tint(.forest)
+        .tint(Color.forest)
     }
 }

@@ -45,9 +45,9 @@ struct SpeciesDetailView: View {
                 .foregroundStyle(.secondary)
 
             HStack(spacing: 8) {
-                labelChip(species.categoryName, color: .forest)
+                labelChip(species.categoryName, color: Color.forest)
                 labelChip(species.difficultyLabel, color: species.difficulty == "beginner" ? .green : species.difficulty == "advanced" ? .red : .orange)
-                if let lifespan = species.lifespan { labelChip("寿命: \(lifespan)", color: .amber) }
+                if let lifespan = species.lifespan { labelChip("寿命: \(lifespan)", color: Color.amber) }
             }
 
             if let origin = species.origin, !origin.isEmpty {
@@ -85,7 +85,7 @@ struct SpeciesDetailView: View {
         VStack(spacing: 6) {
             Image(systemName: icon)
                 .font(.title3)
-                .foregroundStyle(.forest)
+                .foregroundStyle(Color.forest)
             Text(label)
                 .font(.caption)
                 .foregroundStyle(.secondary)
@@ -128,7 +128,7 @@ struct SpeciesDetailView: View {
                 HStack(alignment: .top) {
                     VStack {
                         Circle()
-                            .fill(Color.forest)
+                            .fill(ColorColor.forest)
                             .frame(width: 10, height: 10)
                         if index < species.lifecycleArray.count - 1 {
                             Rectangle()

@@ -102,7 +102,7 @@ struct HomeView: View {
         VStack(spacing: 8) {
             Image(systemName: iconForCategory(cat))
                 .font(.title2)
-                .foregroundStyle(.forest)
+                .foregroundStyle(Color.forest)
             Text(AppConfig.categoryNames[cat] ?? cat)
                 .font(.caption)
                 .foregroundStyle(.primary)

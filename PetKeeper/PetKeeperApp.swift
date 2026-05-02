@@ -8,7 +8,7 @@ struct PetKeeperApp: App {
         WindowGroup {
             RootView()
                 .environmentObject(authViewModel)
-                .tint(.forest)
+                .tint(Color.forest)
         }
     }
 }

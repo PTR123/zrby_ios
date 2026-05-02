@@ -7,7 +7,7 @@ struct ErrorBanner: View {
     var body: some View {
         HStack(spacing: 12) {
             Image(systemName: "wifi.exclamationmark")
-                .foregroundStyle(.terracotta)
+                .foregroundStyle(Color.terracotta)
             Text(message)
                 .font(.caption)
                 .foregroundStyle(.secondary)

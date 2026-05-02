@@ -50,7 +50,7 @@ struct SpeciesListView: View {
                 .padding(.horizontal, 16)
                 .padding(.vertical, 8)
                 .background(viewModel.selectedCategory == tag ? Color.forest : Color.forestLight)
-                .foregroundStyle(viewModel.selectedCategory == tag ? .white : .forest)
+                .foregroundStyle(viewModel.selectedCategory == tag ? .white : Color.forest)
                 .clipShape(Capsule())
         }
     }
@@ -108,7 +108,7 @@ struct SpeciesListView: View {
                     .padding(.horizontal, 6)
                     .padding(.vertical, 2)
                     .background(Color.forestLight)
-                    .foregroundStyle(.forest)
+                    .foregroundStyle(Color.forest)
                     .clipShape(Capsule())
 
                 if let difficulty = item.difficulty {
@@ -132,7 +132,7 @@ struct SpeciesListView: View {
         VStack(spacing: 12) {
             Image(systemName: "exclamationmark.triangle")
                 .font(.largeTitle)
-                .foregroundStyle(.terracotta)
+                .foregroundStyle(Color.terracotta)
             Text(message)
                 .foregroundStyle(.secondary)
             Button("重试") { Task { await viewModel.load() } }
