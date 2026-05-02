@@ -1,6 +1,6 @@
 import Foundation
 
-struct Pet: Codable, Identifiable {
+struct Pet: Codable, Identifiable, Hashable {
     let id: String
     let name: String
     let species: String
